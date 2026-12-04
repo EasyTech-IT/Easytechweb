@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Cookie-Richtlinie und Einstellungen | EasyTech IT-Solutions</title>
+    <meta name="description" content="Informationen zu Cookies, Google Analytics und Ihren Auswahlmöglichkeiten auf der Website von EasyTech IT-Solutions." />
+    <link rel="canonical" href="https://easytechit.de/cookies/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://easytechit.de/cookies/" />
+    <meta property="og:title" content="Cookie-Richtlinie und Einstellungen | EasyTech IT-Solutions" />
+    <meta property="og:description" content="Informationen zu Cookies, Google Analytics und Ihren Auswahlmöglichkeiten auf der Website von EasyTech IT-Solutions." />
+    <meta property="og:image" content="https://easytechit.de/assets/EasyTech%20Logo.png" />
+    <link rel="icon" type="image/png" href="/assets/EasyTech%20Logo.png" />
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, Arial, sans-serif;
+        color: #171717;
+        background: #2e4a6f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: clamp(24px, 6vw, 80px) 16px;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: clamp(28px, 6vw, 64px);
+        border-radius: 28px;
+        background: #fff;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(2rem, 5vw, 3rem);
+      }
+
+      .subtitle {
+        margin: 0 0 32px;
+        color: #5d636f;
+      }
+
+      section + section {
+        margin-top: 32px;
+        padding-top: 28px;
+        border-top: 1px solid #ebeced;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.2rem;
+      }
+
+      p,
+      li {
+        line-height: 1.7;
+      }
+
+      a {
+        color: #2e4a6f;
+        text-underline-offset: 0.18em;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #111;
+        outline-offset: 3px;
+      }
+
+      .choice-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .choice-actions button {
+        min-height: 48px;
+        flex: 1 1 220px;
+        padding: 12px 18px;
+        border: 1px solid #2e4a6f;
+        border-radius: 999px;
+        background: #2e4a6f;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .choice-actions button.secondary {
+        background: #fff;
+        color: #2e4a6f;
+      }
+
+      .choice-actions button:hover {
+        filter: brightness(0.92);
+      }
+
+      .choice-status {
+        min-height: 1.7em;
+        margin: 16px 0 0;
+        font-weight: 600;
+      }
+
+      footer {
+        max-width: 900px;
+        margin: 18px auto 0;
+        color: #fff;
+        text-align: center;
+        line-height: 1.8;
+      }
+
+      footer a {
+        color: #fff;
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 18px 12px;
+        }
+
+        main {
+          padding: 28px 22px;
+          border-radius: 20px;
+        }
+
+        .choice-actions {
+          flex-direction: column;
+        }
+
+        .choice-actions button {
+          flex-basis: auto;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Cookie-Richtlinie</h1>
+      <p class="subtitle">Welche Technologien diese Website nutzt und wie Sie Ihre Auswahl ändern können.</p>
+
+      <section id="cookie-controls" aria-labelledby="cookie-controls-heading" tabindex="-1">
+        <h2 id="cookie-controls-heading">Ihre Auswahl</h2>
+        <p>Die Website funktioniert auch ohne Analyse. Google Analytics 4 wird nur geladen, wenn Sie die optionale Analyse hier ausdrücklich erlauben. Eine Zustimmung ist freiwillig; eine Ablehnung ändert nichts an den übrigen Website-Funktionen.</p>
+        <p>Eine lokale Speicherung merkt sich Ihre Auswahl. Sie können sie jederzeit ändern. Die Auswahl wird derzeit im Browser gespeichert und nicht zentral auf unserem Server protokolliert.</p>
+        <div class="choice-actions" aria-label="Cookie-Auswahl">
+          <button class="secondary" id="necessary-only" type="button">Nur notwendige</button>
+          <button id="allow-analytics" type="button">Analyse erlauben</button>
+        </div>
+        <p class="choice-status" id="choice-status" role="status" aria-live="polite">Ihre aktuelle Auswahl wird geladen.</p>
+      </section>
+
+      <section>
+        <h2>Notwendige Speicherung</h2>
+        <p>Der Eintrag <code>ja-itc-cookie-consent</code> im Local-Storage merkt sich, ob Sie der Analyse zugestimmt haben. Er dient dazu, Ihre Entscheidung bei späteren Besuchen auf demselben Browser zu beachten. Er enthält nach der aktuellen Implementierung keine Kontaktdaten und wird entfernt, wenn Sie den Browser-Speicher löschen. Die Einordnung als unbedingt erforderliche Speicherung richtet sich nach § 25 Abs. 2 TDDDG und der konkreten Funktion.</p>
+      </section>
+
+      <section>
+        <h2>Optionale Analyse mit Google Analytics 4</h2>
+        <p>Nur nach Ihrer vorherigen Zustimmung wird Google Analytics 4 geladen. Dabei können Analysekennungen und Cookies wie <code>_ga</code> und <code>_ga_*</code> verwendet werden, um Seitenaufrufe und Interaktionen statistisch auszuwerten. Nach der aktuellen Website-Konfiguration werden außerdem die Anzeige zweier Kontaktbutton-Textvarianten, Button- und WhatsApp-Klicks sowie erfolgreiche Kontaktformular-Absendungen gemessen. Formularinhalte werden dabei nicht an Google Analytics übermittelt. Werbefunktionen und Anzeigenpersonalisierung sind im Website-Code deaktiviert.</p>
+        <p>Anbieter ist Google Ireland Limited. Eine Verarbeitung durch Google LLC in den USA kann nicht ausgeschlossen werden. Google verarbeitet Daten nach seinen eigenen Bedingungen; die konkrete Datenübermittlung und die hierfür verwendete Rechtsgrundlage bzw. Garantie sind in der <a href="/datenschutz/">Datenschutzerklärung</a> beschrieben. Analyse-Ereignisdaten und nutzerbezogene Daten unterliegen den dort angegebenen Aufbewahrungszeiträumen; diese Einstellungen sind regelmäßig im Google-Analytics-Konto zu kontrollieren.</p>
+        <p>Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und – soweit Informationen auf Ihrem Endgerät gespeichert oder ausgelesen werden – § 25 Abs. 1 TDDDG. Die Einwilligung kann jederzeit für die Zukunft widerrufen werden, indem Sie oben „Nur notwendige“ wählen. Bereits erfolgte Verarbeitung bleibt davon unberührt.</p>
+      </section>
+
+      <section>
+        <h2>Keine weiteren Analyse- oder Werbekategorien</h2>
+        <p>Nach der derzeitigen Website-Konfiguration werden keine zusätzlichen Marketing-, Retargeting- oder personalisierten Werbe-Cookies eingesetzt. Lokal bereitgestellte Bilder und Schriftarten stellen beim Laden keine Verbindung zu externen Bild- oder Schriftanbietern her. Externe Dienste wie WhatsApp werden erst geöffnet, wenn Sie den jeweiligen Link anklicken.</p>
+        <p>Werden später weitere Dienste oder Kategorien ergänzt, müssen sie vor ihrer Aktivierung verständlich erklärt, technisch bis zu einer erforderlichen Einwilligung blockiert und in den Einstellungen getrennt auswählbar gemacht werden.</p>
+      </section>
+
+      <section>
+        <h2>Rechtsgrundlagen und weitere Informationen</h2>
+        <p>Nicht notwendige Cookies und vergleichbare Zugriffe dürfen erst nach einer informierten, freiwilligen und aktiven Einwilligung verwendet werden. Ablehnen muss ebenso einfach sein wie Zustimmen. Details zur Verarbeitung, Ihren Betroffenenrechten und Kontaktmöglichkeiten finden Sie in unserer <a href="/datenschutz/">Datenschutzerklärung</a>. Für den Anbieter und die Kontaktdaten siehe <a href="/impressum/">Impressum</a>.</p>
+        <p>Stand: 4. Dezember 2026.</p>
+      </section>
+    </main>
+    <footer>
+      <a href="/">Startseite</a> ·
+      <a href="/impressum/">Impressum</a> ·
+      <a href="/datenschutz/">Datenschutz</a>
+    </footer>
+    <script>
+      (() => {
+        const key = "ja-itc-cookie-consent";
+        const status = document.getElementById("choice-status");
+
+        function readChoice() {
+          try {
+            const saved = window.localStorage.getItem(key);
+            if (!saved) {
+              return null;
+            }
+            return JSON.parse(saved);
+          } catch (error) {
+            console.error("Could not read cookie preferences.", error);
+            status.textContent = "Die gespeicherte Auswahl konnte nicht gelesen werden. Analyse bleibt deaktiviert.";
+            return { unavailable: true };
+          }
+        }
+
+        function showChoice() {
+          const choice = readChoice();
+          if (choice?.unavailable) {
+            status.textContent = "Die gespeicherte Auswahl konnte nicht gelesen werden. Analyse bleibt deaktiviert.";
+          } else if (choice?.analytics === true) {
+            status.textContent = "Analyse ist derzeit erlaubt. Sie können die Auswahl unten widerrufen.";
+          } else if (choice) {
+            status.textContent = "Es ist nur die notwendige Speicherung ausgewählt.";
+          } else {
+            status.textContent = "Es liegt keine gespeicherte Zustimmung zur Analyse vor. Analyse bleibt deaktiviert.";
+          }
+        }
+
+        function saveChoice(analytics) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify({ analytics }));
+          } catch (error) {
+            console.error("Could not save cookie preferences.", error);
+            status.textContent = "Ihre Auswahl konnte nicht gespeichert werden. Analyse bleibt deaktiviert.";
+            return;
+          }
+
+          window.dispatchEvent(new CustomEvent("ja-itc-reopen-cookie-banner"));
+          showChoice();
+        }
+
+        document.getElementById("necessary-only").addEventListener("click", () => saveChoice(false));
+        document.getElementById("allow-analytics").addEventListener("click", () => saveChoice(true));
+        window.addEventListener("storage", (event) => {
+          if (event.key === key) {
+            showChoice();
+          }
+        });
+        showChoice();
+      })();
+    </script>
+    <script src="../js/seo-quality.js?v=30" defer></script>
+  </body>
+</html>

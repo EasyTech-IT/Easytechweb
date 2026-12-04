@@ -13,6 +13,7 @@ test("homepage exposes consistent EasyTech search metadata", async ({ page }) =>
     "content",
     /IT-Service für Privatpersonen/,
   );
+  await expect(page.getByRole("link", { name: "Cookies", exact: true })).toHaveAttribute("href", "/cookies/");
 });
 
 test("software development is discoverable and works on mobile", async ({ page }) => {
@@ -80,5 +81,50 @@ test("analytics requires consent and stops after withdrawal", async ({ browser }
   await expect.poll(() => page.evaluate(() => window.__easytechAnalyticsState)).toBe("denied");
   expect(JSON.parse(await page.evaluate(() => localStorage.getItem("ja-itc-cookie-consent"))).analytics).toBe(false);
   expect(analyticsRequests.filter((url) => url.includes("gtag/js"))).toHaveLength(1);
+  await context.close();
+});
+
+test("cookie policy records a voluntary analytics choice on the policy page", async ({ browser }) => {
+  const context = await browser.newContext();
+  const analyticsRequests = [];
+  await context.route(/googletagmanager|google-analytics/, async (route) => {
+    analyticsRequests.push(route.request().url());
+    await route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
+  });
+
+  const page = await context.newPage();
+  await page.goto("/cookies/", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { name: "Cookie-Richtlinie", level: 1 })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Nur notwendige" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Analyse erlauben" })).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Vertrauenssiegel" })).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem("ja-itc-cookie-consent"))).toBeNull();
+  expect(analyticsRequests).toHaveLength(0);
+
+  await page.getByRole("button", { name: "Analyse erlauben" }).click();
+  await expect.poll(() => page.evaluate(() => window.__easytechAnalyticsState)).toBe("granted");
+  expect(JSON.parse(await page.evaluate(() => localStorage.getItem("ja-itc-cookie-consent"))).analytics).toBe(true);
+  expect(analyticsRequests.filter((url) => url.includes("gtag/js"))).toHaveLength(1);
+
+  await page.getByRole("button", { name: "Nur notwendige" }).click();
+  await expect.poll(() => page.evaluate(() => window.__easytechAnalyticsState)).toBe("denied");
+  expect(JSON.parse(await page.evaluate(() => localStorage.getItem("ja-itc-cookie-consent"))).analytics).toBe(false);
+  await page.setViewportSize({ width: 320, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await context.close();
+});
+
+test("privacy notice links to cookie settings and shows its current review date", async ({ browser }) => {
+  const context = await browser.newContext();
+  await context.route(/googletagmanager|google-analytics/, async (route) => {
+    await route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
+  });
+
+  const page = await context.newPage();
+  await page.goto("/datenschutz/", { waitUntil: "networkidle" });
+  await expect(page.locator("main").getByText("Datenschutzerklärung", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/zuletzt am 4\. Dezember 2026 aktualisiert/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Cookie-Richtlinie und Einstellungen/ })).toHaveAttribute("href", "/cookies/");
+  expect(await page.evaluate(() => window.__easytechAnalyticsState)).toBe("denied");
   await context.close();
 });

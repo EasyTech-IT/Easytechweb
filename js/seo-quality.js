@@ -70,6 +70,11 @@
       description:
         "Informationen zur Verarbeitung personenbezogener Daten auf der Website von EasyTech IT-Solutions und zu den Rechten betroffener Personen.",
     },
+    "/cookies": {
+      title: "Cookie-Richtlinie und Einstellungen | EasyTech IT-Solutions",
+      description:
+        "Informationen zu Cookies, Google Analytics und Ihren Auswahlmöglichkeiten auf der Website von EasyTech IT-Solutions.",
+    },
   };
 
   function setMeta(name, content, property = false) {
@@ -353,6 +358,7 @@
                 <p>Ihre Cookie-Auswahl speichern wir mit den gewählten Kategorien und dem Zeitpunkt der Auswahl im lokalen Speicher Ihres Browsers. So bleibt Ihre Entscheidung bei späteren Besuchen auf diesem Gerät erhalten. Der Eintrag bleibt gespeichert, bis Sie Ihre Auswahl ändern oder den lokalen Browser-Speicher löschen; eine zentrale Protokollierung der Auswahl auf unserem Server findet nicht statt.</p>
                 <p>Mit Ihrer Analyse-Einwilligung vergleichen wir zwei Texte des Kontaktbuttons auf der Startseite. Die zufällige Variante wird für den aktuellen Browser-Tab im Sitzungsspeicher gespeichert. An Google Analytics übermitteln wir die Variantenkennung, die Anzeige, Button- und WhatsApp-Klicks sowie erfolgreich abgesendete Kontaktformulare, aber keine Formularinhalte. Beim Widerruf wird die Variantenkennung entfernt.</p>
                 <p>Anbieter ist Google Ireland Limited. Eine Verarbeitung durch Google LLC in den USA kann nicht ausgeschlossen werden. Weitere Informationen: <a class="text-[#2e4a6f] hover:text-[#000000] transition-colors" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.</p>
+                <p><a class="text-[#2e4a6f] hover:text-[#000000] transition-colors" href="/cookies/">Cookie-Richtlinie und Einstellungen</a></p>
               </div>
             </div>
           </div>
@@ -365,7 +371,7 @@
       ));
       if (updatedNote) {
         updatedNote.textContent =
-          "Diese Datenschutzerklärung wurde zuletzt am 13. November 2026 aktualisiert und gilt für die Website von EasyTech IT-Solutions.";
+          "Diese Datenschutzerklärung wurde zuletzt am 4. Dezember 2026 aktualisiert und gilt für die Website von EasyTech IT-Solutions.";
       }
   }
 
@@ -719,7 +725,9 @@
   updatePrivacyNotice();
   removeUnverifiedHomeClaims();
   addRatgeberNavigationLink();
-  loadSiteEnhancements();
+  if ((window.location.pathname.replace(/\/+$/, "") || "/") !== "/cookies") {
+    loadSiteEnhancements();
+  }
   new MutationObserver(synchronizePageMetadata).observe(document.head, {
     attributes: true,
     childList: true,

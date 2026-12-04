@@ -574,8 +574,19 @@
       contactLink.after(button);
     }
 
-    const legalLinks = footer.querySelector('a[href="/datenschutz"], a[href="/datenschutz/"]')?.parentElement;
-    if (!legalLinks || legalLinks.querySelector(".dc-profile-links")) return;
+    const privacyLink = footer.querySelector('a[href="/datenschutz"], a[href="/datenschutz/"]');
+    const legalLinks = privacyLink?.parentElement;
+    if (!legalLinks) return;
+
+    if (!legalLinks.querySelector('a[href="/cookies/"]')) {
+      const cookieLink = document.createElement("a");
+      cookieLink.href = "/cookies/";
+      cookieLink.className = privacyLink.className;
+      cookieLink.textContent = "Cookies";
+      privacyLink.after(document.createTextNode(" · "), cookieLink);
+    }
+
+    if (legalLinks.querySelector(".dc-profile-links")) return;
 
     const profileLinks = document.createElement("span");
     profileLinks.className = "dc-profile-links";
@@ -772,6 +783,13 @@
       </button>`;
     document.body.append(actions);
     actions.querySelector(".dc-floating-cookie").addEventListener("click", () => {
+      const cookieControls = document.querySelector("#cookie-controls");
+      if (cookieControls) {
+        cookieControls.scrollIntoView();
+        cookieControls.querySelector("button")?.focus({ preventScroll: true });
+        return;
+      }
+
       const settingsButton = [...document.querySelectorAll("button")].find((button) => (
         button !== actions.querySelector(".dc-floating-cookie")
         && !button.closest(".dc-floating-actions")

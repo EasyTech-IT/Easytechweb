@@ -87,17 +87,6 @@ jobs:
 
           test -s "$known_hosts" || { echo "Kein SFTP-Hostkey stimmt mit den offiziellen IONOS-Fingerprints überein."; exit 1; }
 
-          lftp -u "$SFTP_USER","$SFTP_PASSWORD" "sftp://$SFTP_HOST:$SFTP_PORT" -e "
-            set cmd:fail-exit yes;
-            set sftp:connect-program \"ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$known_hosts\";
-            set net:max-retries 3;
-            set net:timeout 30;
-            mirror -R --parallel=4 --verbose \
-              --exclude-glob .git/ --exclude-glob .github/ --exclude-glob .gitignore \
-              --exclude-glob .claude/ --exclude-glob .agents/ --exclude-glob .impeccable/ \
-              --exclude-glob qa/ --exclude-glob tests/ --exclude-glob scripts/ --exclude-glob node_modules/ --exclude-glob skills-lock.json \
-              --exclude-glob PRODUCT.md --exclude-glob package.json --exclude-glob package-lock.json \
-              ./ /;
-            rm -f /js/loader.js;
-            rm -f /assets/loading.mp4;
-            bye"
+          lftp -u "$SFTP_USER","$SFTP_PASSWORD" \
+            "sftp://$SFTP_HOST:$SFTP_PORT" \
+            -e "set cmd:fail-exit yes; set sftp:connect-program \"ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$known_hosts\"; set net:max-retries 3; set net:timeout 30; mirror -R --parallel=4 --verbose --exclude-glob .git/ --exclude-glob .github/ --exclude-glob .gitignore --exclude-glob .claude/ --exclude-glob .agents/ --exclude-glob .impeccable/ --exclude-glob qa/ --exclude-glob tests/ --exclude-glob scripts/ --exclude-glob node_modules/ --exclude-glob skills-lock.json --exclude-glob PRODUCT.md --exclude-glob package.json --exclude-glob package-lock.json ./ /; rm -f /js/loader.js; rm -f /assets/loading.mp4; bye"

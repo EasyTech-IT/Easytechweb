@@ -807,8 +807,8 @@
   function setupTrustBadge() {
     if (trustBadgeClosed || document.querySelector(".dc-rotating-trust")) return;
     const badges = [
-      ["/assets/trust-badge-empfehlung.png", "Trustsiegel.de: 81 Bewertungen und 100 % Empfehlungen"],
-      ["/assets/trust-badge-service.png", "Wer kennt den BESTEN: Sehr gut"],
+      ["/assets/trust-badge-empfehlung.webp", "Trustsiegel.de: 81 Bewertungen und 100 % Empfehlungen"],
+      ["/assets/trust-badge-service.webp", "Wer kennt den BESTEN: Sehr gut"],
       ["/assets/cylex-trusted-badge.webp", "Cylex Trusted Siegel"],
     ];
     const panel = document.createElement("aside");

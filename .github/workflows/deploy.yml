@@ -59,8 +59,37 @@ jobs:
           SFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           SFTP_PORT: ${{ secrets.FTP_PORT }}
         run: |
-          lftp -u "$SFTP_USER","$SFTP_PASSWORD" "sftp://$SFTP_HOST:${SFTP_PORT:-22}" -e "
-            set sftp:auto-confirm yes;
+          set -euo pipefail
+
+          test -n "$SFTP_HOST" || { echo "GitHub Secret FTP_SERVER fehlt."; exit 1; }
+          test -n "$SFTP_USER" || { echo "GitHub Secret FTP_USERNAME fehlt."; exit 1; }
+          test -n "$SFTP_PASSWORD" || { echo "GitHub Secret FTP_PASSWORD fehlt."; exit 1; }
+          SFTP_PORT="${SFTP_PORT:-22}"
+
+          scanned_keys="$RUNNER_TEMP/ionos_sftp_host_keys"
+          known_hosts="$RUNNER_TEMP/ionos_known_hosts"
+          ssh-keyscan -T 10 -p "$SFTP_PORT" "$SFTP_HOST" > "$scanned_keys" 2>/dev/null \
+            || { echo "IONOS-SFTP-Hostkeys konnten nicht abgerufen werden."; exit 1; }
+          : > "$known_hosts"
+
+          while IFS= read -r key; do
+            [[ -z "$key" || "$key" == \#* ]] && continue
+            printf '%s\n' "$key" > "$RUNNER_TEMP/ionos_sftp_host_key"
+            fingerprint="$(ssh-keygen -lf "$RUNNER_TEMP/ionos_sftp_host_key" -E sha256 | awk 'NR == 1 {print $2}')"
+
+            case "$fingerprint" in
+              SHA256:J4oM+B2g7zZWAI3DolXR1e4vdIMrGO301kEN14/slsQ|SHA256:psLDE8kfhoS9GWrc/GTrdlPvyKPcWcGZv2JxOCvwF3w|SHA256:1gx2w8Rtv3wCgi7Jh8myf/KVd72cRQbow03UP8P095Q)
+                printf '%s\n' "$key" >> "$known_hosts"
+                echo "IONOS-SFTP-Hostkey verifiziert: $fingerprint"
+                ;;
+            esac
+          done < "$scanned_keys"
+
+          test -s "$known_hosts" || { echo "Kein SFTP-Hostkey stimmt mit den offiziellen IONOS-Fingerprints überein."; exit 1; }
+
+          lftp -u "$SFTP_USER","$SFTP_PASSWORD" "sftp://$SFTP_HOST:$SFTP_PORT" -e "
+            set cmd:fail-exit yes;
+            set sftp:connect-program \"ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$known_hosts\";
             set net:max-retries 3;
             set net:timeout 30;
             mirror -R --parallel=4 --verbose \

@@ -1,5 +1,9 @@
 AddDefaultCharset UTF-8
 
+# Tichaufster routes werden von der eigenen .htaccess in Tichaufster/ behandelt –
+# hier nicht umschreiben, damit PHP-Routing funktioniert
+RewriteRule ^Tichaufster/ - [L]
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 

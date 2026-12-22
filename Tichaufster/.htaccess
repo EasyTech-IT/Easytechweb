@@ -1,4 +1,3 @@
-<?php
 # Security headers and file protection for Tichaufster app
 <IfModule mod_rewrite.c>
   RewriteEngine On

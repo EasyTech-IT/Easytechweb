@@ -21,13 +21,7 @@ A robust, production-ready SaaS platform for managing digital table displays and
    - Import the `database.sql` schema file to create all required tables (`users`, `devices`, `media`, `schedules`, `ads_campaigns`, `reviews`, `alerts`).
 
 3. **Configure Database Connection**:
-   Open `api/config.php` and update your database credentials:
-   ```php
-   $host = 'localhost';
-   $dbname = 'db_your_database_name';
-   $username = 'your_db_user';
-   $password = 'your_db_password';
-   ```
+   Open `config.php` and update your database credentials if needed (constants `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`).
 
 4. **Default Admin Account**:
    Create your initial admin user in the database or via the registration flow by setting the `role` column in the `users` table to `admin`.

@@ -2,8 +2,8 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Block access to sensitive files
-  <FilesMatch "\.(env|config|php\.old|bak|backup|sql|db)$">
+  # Block access to sensitive files (except config.php needed by app)
+  <FilesMatch "\.(env|php\.old|bak|backup|sql|db)$">
     Require all denied
   </FilesMatch>
 
@@ -12,10 +12,14 @@
     Require all denied
   </FilesMatch>
 
-  # Redirect HTTP to HTTPS
+  # Redirect HTTP to HTTPS (IONOS Load Balancer: prüft auch HTTP_X_FORWARDED_PROTO)
   RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_X_FORWARDED_PROTO} !=https
   RewriteCond %{HTTP_HOST} ^www\.easytechit\.de(?::[0-9]+)?$ [NC]
   RewriteRule ^ https://www.easytechit.de%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_X_FORWARDED_PROTO} !=https
   RewriteRule ^ https://easytechit.de%{REQUEST_URI} [L,R=301]
 </IfModule>
 
